@@ -326,7 +326,8 @@ export const PRODUCT_MODULES: ProductModule[] = [
       "Dedicated Sync Conflicts resolution screen prevents silent overwrites",
       "Password-encrypted local database backup & one-click restore",
     ],
-    screenshotDark: "/screenshots/modes-dark.png",
+    screenshotDark: "/screenshots/cloud-sync-dark.png",
+    screenshotLight: "/screenshots/cloud-sync-light.png",
   },
 ];
 

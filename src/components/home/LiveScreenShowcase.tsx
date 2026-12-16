@@ -49,6 +49,22 @@ const SHOWCASE_SCREENS = [
     lightSrc: "/screenshots/labels-dark.png",
   },
   {
+    id: "cloud",
+    label: "Cloud & Supabase",
+    title: "Separate cloud DB via credentials",
+    caption: "Sign in with email & password—or attach your own Supabase URL & publishable key—with strict store_id RLS isolation.",
+    darkSrc: "/screenshots/cloud-sync-dark.png",
+    lightSrc: "/screenshots/cloud-sync-light.png",
+  },
+  {
+    id: "receipt",
+    label: "Thermal Receipt",
+    title: "Plug in your existing 80mm thermal printer",
+    caption: "Instant itemized thermal slips with tax/NTN lines, split tenders, and order verification.",
+    darkSrc: "/screenshots/receipt-dark.png",
+    lightSrc: "/screenshots/receipt-dark.png",
+  },
+  {
     id: "reports",
     label: "7-Tab Reports",
     title: "Sales, tax, staff, and cash shift audits",

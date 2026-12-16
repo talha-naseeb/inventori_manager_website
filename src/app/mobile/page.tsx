@@ -3,6 +3,7 @@ import Link from "next/link";
 import { ArrowRight, CheckCircle2, Cloud, Monitor, Smartphone } from "lucide-react";
 import { MOBILE_APP_CAPABILITIES } from "@/data/productData";
 import { MobileAppPreview } from "@/components/mobile/MobileAppPreview";
+import { CloudSupabaseConnector } from "@/components/home/CloudSupabaseConnector";
 
 export const metadata: Metadata = {
   title: "Mobile Owner App",
@@ -102,6 +103,8 @@ export default function MobileAppPage() {
             })}
           </div>
         </section>
+
+        <CloudSupabaseConnector />
       </div>
     </div>
   );

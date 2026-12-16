@@ -253,6 +253,25 @@ try {
   await page.waitForTimeout(500);
   await page.screenshot({ path: path.join(OUT_DIR, "pos-dark.png") });
 
+  // 2b. Complete checkout to capture live Thermal Receipt Preview
+  try {
+    await page.locator("button:has-text('PROCEED TO CHECKOUT')").first().click({ timeout: 5000 });
+    await page.waitForSelector("h2:has-text('Checkout')", { timeout: 5000 });
+    await page.locator("button:has-text('Complete Order'), button:has-text('Complete Sale'), button:has-text('Pay Now'), button:has-text('Confirm Payment')").first().click({ timeout: 5000 });
+    await page.waitForSelector("text=Payment Successful", { timeout: 8000 });
+    await page.waitForTimeout(600);
+    await page.screenshot({ path: path.join(OUT_DIR, "receipt-dark.png") });
+    await page.locator("button:has-text('Go Green')").first().click().catch(() => {});
+    await page.waitForTimeout(400);
+  } catch (e) {
+    console.warn("receipt capture skipped:", e.message);
+  }
+  await closeOverlays();
+
+  // Re-add 2 items so POS Light also shows an active cart
+  await addToCart("Merino Wool Overshirt");
+  await addToCart("Studio Wireless ANC Headphones");
+
   // 3. Phone Wi-Fi Scanner Modal on POS (Dark)
   try {
     await page.locator("button[aria-label='Scan Barcode or QR Code']").first().click({ timeout: 5000 });
@@ -303,6 +322,21 @@ try {
   await page.locator("button:has-text('System Preferences')").click();
   await page.waitForTimeout(700);
   await page.screenshot({ path: path.join(OUT_DIR, "modes-dark.png") });
+
+  // 10. Settings -> Cloud Sync (with Custom Supabase credentials section expanded)
+  await page.locator("button:has-text('Cloud Sync')").click();
+  await page.waitForTimeout(600);
+  const advBtn = page.locator("button:has-text('Custom Supabase Server')").first();
+  if (await advBtn.isVisible().catch(() => false)) {
+    await advBtn.click();
+    await page.waitForTimeout(450);
+  }
+  await page.screenshot({ path: path.join(OUT_DIR, "cloud-sync-dark.png") });
+
+  // Cloud Sync Light
+  await toggleTheme();
+  await page.waitForTimeout(500);
+  await page.screenshot({ path: path.join(OUT_DIR, "cloud-sync-light.png") });
 
   console.log("Captured screenshots:", fs.readdirSync(OUT_DIR));
 } finally {

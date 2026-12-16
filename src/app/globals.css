@@ -3,27 +3,29 @@
 @custom-variant dark (&:where(.dark, .dark *));
 
 :root {
-  --bg-page: #f8fafc;
+  --bg-page: #f5f7fc;
   --bg-surface: #ffffff;
-  --bg-elevated: #f1f5f9;
-  --border-subtle: #e2e8f0;
-  --border-strong: #cbd5e1;
-  --text-primary: #0f172a;
+  --bg-elevated: #eef2f9;
+  --border-subtle: rgba(15, 23, 42, 0.09);
+  --border-strong: rgba(15, 23, 42, 0.16);
+  --text-primary: #0b1120;
   --text-secondary: #475569;
   --text-muted: #64748b;
   --brand-primary: #2563eb;
   --brand-primary-hover: #1d4ed8;
   --brand-accent: #f59e0b;
   --brand-emerald: #10b981;
-  --glass-surface: rgba(255, 255, 255, 0.82);
+  --glass-surface: rgba(255, 255, 255, 0.84);
   --glass-border: rgba(15, 23, 42, 0.08);
-  --grid-line: rgba(15, 23, 42, 0.05);
+  --grid-line: rgba(37, 99, 235, 0.055);
+  --studio-radial-a: rgba(37, 99, 235, 0.09);
+  --studio-radial-b: rgba(245, 158, 11, 0.07);
 }
 
 .dark {
-  --bg-page: #09090b;
-  --bg-surface: #111318;
-  --bg-elevated: #181c24;
+  --bg-page: #06070b;
+  --bg-surface: #0e1118;
+  --bg-elevated: #161b26;
   --border-subtle: rgba(255, 255, 255, 0.1);
   --border-strong: rgba(255, 255, 255, 0.18);
   --text-primary: #f8fafc;
@@ -33,9 +35,11 @@
   --brand-primary-hover: #2563eb;
   --brand-accent: #f59e0b;
   --brand-emerald: #34d399;
-  --glass-surface: rgba(17, 19, 24, 0.78);
+  --glass-surface: rgba(14, 17, 24, 0.8);
   --glass-border: rgba(255, 255, 255, 0.1);
-  --grid-line: rgba(255, 255, 255, 0.04);
+  --grid-line: rgba(148, 163, 184, 0.055);
+  --studio-radial-a: rgba(37, 99, 235, 0.16);
+  --studio-radial-b: rgba(245, 158, 11, 0.1);
 }
 
 @theme inline {
@@ -59,14 +63,22 @@ body {
   background-color: var(--bg-page);
   color: var(--text-primary);
   font-family: var(--font-sans);
-  transition: background-color 200ms ease, color 200ms ease;
+  transition: background-color 220ms ease, color 220ms ease;
 }
 
 .tech-grid-bg {
   background-image:
+    radial-gradient(ellipse 70% 45% at 15% 0%, var(--studio-radial-a), transparent 70%),
+    radial-gradient(ellipse 65% 45% at 88% 8%, var(--studio-radial-b), transparent 70%),
     linear-gradient(to right, var(--grid-line) 1px, transparent 1px),
     linear-gradient(to bottom, var(--grid-line) 1px, transparent 1px);
-  background-size: 48px 48px;
+  background-size: 100% 100%, 100% 100%, 48px 48px, 48px 48px;
+}
+
+.specular-card {
+  box-shadow:
+    inset 0 1px 0 0 rgba(255, 255, 255, 0.08),
+    0 20px 50px -24px rgba(15, 23, 42, 0.25);
 }
 
 *:focus-visible {
